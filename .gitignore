@@ -1,52 +1,25 @@
-# Dependencias
-node_modules/
-**/node_modules/
-
-# Compilaciones y builds
-dist/
-**/dist/
-dist-ssr/
-**/dist-ssr/
-
-# Cobertura y reportes
-coverage/
-**/coverage/
-
 # Logs
-logs/
+logs
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
+lerna-debug.log*
 
-# Variables de entorno y secretos
-.env
-.env.*
-!.env.example
+node_modules
+dist
+dist-ssr
+coverage
+*.local
 
-# IDEs y Editores
+# Editor directories and files
 .vscode/*
 !.vscode/extensions.json
-!.vscode/settings.json
-.idea/
+.idea
+.DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
-.DS_Store
-Thumbs.db
-
-# Carpetas de referencia local (el proyecto HTML vive en la rama proyecto-html-base)
-base html/
-mi-proyecto-pruebas/
-docs/guias-instituto/
-docs/entregables/
-
-# Archivos comprimidos de release
-*.zip
-
-# Copias temporales locales
-*-builchina.*
-**/*-builchina.*
