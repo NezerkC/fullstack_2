@@ -1,17 +1,37 @@
 {
-  "name": "sonido-vivo-monorepo",
+  "name": "sonido-vivo-react",
   "private": true,
-  "description": "Sonido Vivo - Plataforma Web E-commerce (Base HTML + Migración FullStack React)",
-  "workspaces": [
-    "fullstack-react-parcial-1"
-  ],
+  "version": "0.0.0",
+  "type": "module",
   "scripts": {
-    "dev": "npm run dev -w fullstack-react-parcial-1",
-    "build": "npm run build -w fullstack-react-parcial-1",
-    "test": "npm run test -w fullstack-react-parcial-1",
-    "test:run": "npm run test:run -w fullstack-react-parcial-1",
-    "coverage": "npm run coverage -w fullstack-react-parcial-1",
-    "lint": "npm run lint -w fullstack-react-parcial-1",
-    "preview": "npm run preview -w fullstack-react-parcial-1"
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "oxlint",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:ui": "node tests/ui-e2e.mjs"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "react": "^19.2.8",
+    "react-bootstrap": "^2.10.10",
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.4"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.13",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "@vitest/coverage-v8": "^5.1.2",
+    "jsdom": "^31.0.1",
+    "oxlint": "^1.81.0",
+    "playwright-core": "^1.65.1",
+    "vite": "^8.3.0",
+    "vitest": "^5.1.2"
   }
 }

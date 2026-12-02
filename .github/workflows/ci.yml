@@ -2,36 +2,36 @@ name: CI / Quality Assurance Pipeline
 
 on:
   push:
-    branches: [ main, componentes, test, desing ]
+    branches: [ main ]
   pull_request:
     branches: [ main ]
 
 jobs:
   audit-and-test:
-    name: Verificación, Linter y Pruebas Unitarias
+    name: Lint, Test, Coverage & Build
     runs-on: ubuntu-latest
 
     steps:
-      - name: Descargar Código Fuente
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Configurar Entorno Node.js (v22 LTS)
+      - name: Set up Node.js (v22 LTS)
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: 'npm'
 
-      - name: Instalación Limpia de Dependencias (Workspaces)
+      - name: Install dependencies
         run: npm ci
 
-      - name: Auditoría de Linter (ESLint)
+      - name: Run linter (oxlint)
         run: npm run lint
 
-      - name: Suite de Pruebas Unitarias e Integración (Vitest)
+      - name: Run unit tests (Vitest)
         run: npm run test:run
 
-      - name: Verificación de Cobertura de Código
-        run: npm run coverage
+      - name: Run test coverage (Vitest V8)
+        run: npm run test:coverage
 
-      - name: Compilación de Producción (Vite Build)
+      - name: Build production bundle (Vite)
         run: npm run build
